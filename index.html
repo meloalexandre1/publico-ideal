@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Público Ideal — Mundo Empreendedor</title>
+<meta name="description" content="Defina ICP, anti-ICP, personas e a régua de qualificação de leads da sua empresa. Ferramenta do Mundo Empreendedor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1423;--blue:#174BDE;--blue-light:#7FA6FF;--off:#F5F5F2;--grey:#D9DEE5;--muted:#9AA7BC;--green:#1FA855;--amber:#E8A13A;--red:#E05252}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope','Montserrat',sans-serif;background:var(--navy);color:var(--off);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:38px}
+.brand{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;line-height:1.35}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.brand .rule{width:44px;height:3px;background:var(--blue);margin-top:8px;border-radius:2px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);border:1px solid rgba(127,166,255,.4);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.ctx{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);font-weight:700;margin-bottom:14px}
+h1{font-family:'Montserrat',sans-serif;font-size:clamp(34px,6vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h1 em,h2 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--blue-light)}
+.lead{color:var(--grey);font-size:17px;line-height:1.65;margin:20px 0 8px;max-width:700px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:20px;padding:26px;margin-top:26px}
+.step{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.step .num{font-family:'Montserrat',sans-serif;font-size:34px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--blue-light);line-height:1}
+.step h2{font-family:'Montserrat',sans-serif;font-size:clamp(22px,3.4vw,30px);font-weight:800}
+.hint{color:var(--muted);font-size:14.5px;line-height:1.6;margin:6px 0 18px;max-width:760px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+@media(max-width:720px){.grid,.grid3{grid-template-columns:1fr}}
+label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+input[type=text],input[type=number],textarea,select{width:100%;margin-top:8px;background:rgba(255,255,255,.06);border:1px solid rgba(217,222,229,.25);border-radius:12px;padding:13px 15px;color:var(--off);font-family:inherit;font-size:15.5px;outline:none;line-height:1.5}
+textarea{resize:vertical;min-height:84px}
+select option{color:#0B1423}
+input:focus,textarea:focus,select:focus{border-color:var(--blue-light)}
+::placeholder{color:#6E7C93}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:15px 24px;font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;text-decoration:none;text-align:center}
+.btn:hover{background:#2B5FEE;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(217,222,229,.35);color:var(--off)}
+.btn.whats{background:var(--green)} .btn.whats:hover{background:#25C05F}
+.btn.small{padding:10px 16px;font-size:14px;border-radius:10px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.saved{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(23,75,222,.16);border:1px solid rgba(127,166,255,.45);color:var(--off);border-radius:999px;padding:8px 8px 8px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip .del{background:rgba(255,255,255,.12);border:none;color:var(--off);width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:14px;line-height:1}
+.autosave{color:var(--muted);font-size:13px}
+.persona{background:rgba(255,255,255,.03);border:1px solid rgba(217,222,229,.16);border-radius:16px;padding:20px;margin-top:16px}
+.persona-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.persona-head b{font-family:'Montserrat',sans-serif;font-size:17px}
+.persona-head b em{font-family:'Playfair Display',serif;font-style:italic;color:var(--blue-light)}
+.remove{background:none;border:1px solid rgba(217,222,229,.3);color:var(--muted);border-radius:8px;padding:6px 12px;font-family:inherit;font-size:13px;cursor:pointer}
+.remove:hover{color:#fff;border-color:var(--red)}
+.crit{padding:16px 0;border-bottom:1px solid rgba(217,222,229,.12)}
+.crit:last-of-type{border-bottom:none}
+.crit-top{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.crit-top b{font-size:16px}
+.crit-top span{color:var(--muted);font-size:13.5px;display:block;margin-top:3px;line-height:1.5;font-weight:500}
+.crit .pts{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:800;color:var(--blue-light);white-space:nowrap}
+.crit .pts small{font-size:13px;color:var(--muted);font-weight:600}
+input[type=range]{width:100%;margin-top:12px;accent-color:var(--blue);height:28px;cursor:pointer}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;letter-spacing:.04em}
+.scorebox{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center;margin-top:22px;background:rgba(23,75,222,.12);border:1px solid rgba(127,166,255,.4);border-radius:18px;padding:24px}
+@media(max-width:640px){.scorebox{grid-template-columns:1fr;text-align:center}}
+.score{font-family:'Montserrat',sans-serif;font-size:76px;font-weight:800;line-height:1}
+.score small{font-size:24px;color:var(--muted)}
+.verdict{font-family:'Montserrat',sans-serif;font-size:clamp(21px,3.4vw,28px);font-weight:800;line-height:1.25}
+.verdict.ok{color:#4ADE80}.verdict.mid{color:var(--amber)}.verdict.bad{color:#F87171}
+.next{color:var(--grey);line-height:1.65;margin-top:8px;font-size:15px}
+.meter{height:12px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:16px}
+.meter i{display:block;height:100%;border-radius:99px;transition:width .3s;background:linear-gradient(90deg,var(--blue),var(--blue-light))}
+.summary{line-height:1.7;color:var(--grey);font-size:15.5px}
+.summary h3{font-family:'Montserrat',sans-serif;color:var(--off);font-size:16px;margin:20px 0 6px}
+.summary h3:first-child{margin-top:0}
+.summary b{color:var(--off)}
+.summary ul{padding-left:20px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(max-width:640px){.actions{grid-template-columns:1fr}}
+footer{margin-top:48px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7;letter-spacing:.08em}
+.hidden{display:none!important}
+#printDoc{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#0B1423}
+  .wrap{display:none!important}
+  #printDoc{display:block;font-family:'Manrope','Montserrat',sans-serif;color:#0B1423}
+  #printDoc .phead{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #174BDE;padding-bottom:14px;margin-bottom:22px}
+  #printDoc .pbrand{font-family:'Montserrat',sans-serif;font-weight:800;font-size:17px}
+  #printDoc .pbrand small{display:block;font-weight:500;color:#3A465C;font-size:12px;margin-top:2px}
+  #printDoc .pmeta{text-align:right;color:#3A465C;font-size:12px;line-height:1.6}
+  #printDoc h1{font-size:30px;color:#0B1423}
+  #printDoc h1 em{color:#174BDE}
+  #printDoc h2{font-family:'Montserrat',sans-serif;font-size:17px;margin:22px 0 8px;color:#0B1423}
+  #printDoc p,#printDoc li{font-size:13.5px;line-height:1.65;color:#26314A}
+  #printDoc ul{padding-left:18px}
+  #printDoc .pbox{background:#F5F5F2;border:1px solid #D9DEE5;border-radius:12px;padding:16px 18px;margin-top:12px;break-inside:avoid}
+  #printDoc .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #printDoc .pscore{font-family:'Montserrat',sans-serif;font-size:44px;font-weight:800;color:#174BDE}
+  #printDoc .pfoot{margin-top:28px;border-top:1px solid #D9DEE5;padding-top:10px;color:#3A465C;font-size:11.5px;display:flex;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Mundo Empreendedor<small>@mundoempreendedor.hub</small><div class="rule"></div></div>
+  <div class="tag">Ferramenta de estratégia</div>
+</header>
+
+<div class="ctx">Público Ideal · ICP · Personas · Qualificação</div>
+<h1>Quem é o cliente <em>certo</em> para a sua oferta?</h1>
+<p class="lead">Empresa que tenta atender todo mundo não vira referência para ninguém. Aqui você define o perfil de cliente ideal, quem <b>não</b> atender, as personas que representam esse público e a régua que separa lead qualificado de perda de tempo.</p>
+
+<div class="card" style="margin-top:30px">
+  <label>Perfis salvos neste aparelho</label>
+  <div class="saved" id="savedList"></div>
+  <div class="toolbar">
+    <button class="btn small" id="saveProfile">Salvar perfil</button>
+    <button class="btn small ghost" id="newProfile">Começar do zero</button>
+    <span class="autosave" id="autosaveMsg">Preenchimento salvo automaticamente neste aparelho.</span>
+  </div>
+</div>
+
+<section class="card">
+  <div class="step"><span class="num">01</span><h2>Empresa, oferta e <em>mecanismo único</em></h2></div>
+  <p class="hint">Antes de definir para quem vender, deixe claro o que você vende e por que o seu jeito de entregar é diferente do mercado.</p>
+  <div class="grid">
+    <div><label for="empresa">Empresa</label><input type="text" id="empresa" placeholder="Nome da empresa"></div>
+    <div><label for="oferta">Oferta principal</label><input type="text" id="oferta" placeholder="O que você vende, em uma frase"></div>
+  </div>
+  <div style="margin-top:16px"><label for="mecanismo">Mecanismo único</label><textarea id="mecanismo" placeholder="Qual é o seu método, processo ou diferencial que produz o resultado de um jeito que o concorrente não copia fácil?"></textarea></div>
+  <div style="margin-top:16px"><label for="promessa">Transformação prometida</label><textarea id="promessa" placeholder="Como o cliente está antes e como ele fica depois da sua entrega?"></textarea></div>
+</section>
+
+<section class="card">
+  <div class="step"><span class="num">02</span><h2>ICP — perfil de <em>cliente ideal</em></h2></div>
+  <p class="hint">O ICP é o retrato da empresa ou pessoa para quem a sua oferta foi feita: quem tem a dor, o momento e o bolso para comprar — e para quem você entrega o melhor resultado.</p>
+  <div class="grid">
+    <div><label for="icpSegmento">Segmento</label><input type="text" id="icpSegmento" placeholder="Ex.: clínicas, indústrias, varejo local…"></div>
+    <div><label for="icpPorte">Porte</label><input type="text" id="icpPorte" placeholder="Ex.: 10 a 50 funcionários, faturamento de…"></div>
+    <div><label for="icpMomento">Momento</label><input type="text" id="icpMomento" placeholder="Ex.: crescendo, abrindo filial, trocando de gestão…"></div>
+    <div><label for="icpDecisor">Quem decide a compra</label><input type="text" id="icpDecisor" placeholder="Ex.: dono, diretor comercial, gerente…"></div>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div><label for="icpDores">Dores principais</label><textarea id="icpDores" placeholder="Uma dor por linha. O que tira o sono desse cliente hoje?"></textarea></div>
+    <div><label for="icpDesejos">Desejos principais</label><textarea id="icpDesejos" placeholder="Um desejo por linha. O que ele quer conquistar?"></textarea></div>
+  </div>
+  <div style="margin-top:16px"><label for="icpGatilhos">Gatilhos de compra</label><textarea id="icpGatilhos" placeholder="Um gatilho por linha. Que acontecimento faz esse cliente procurar solução agora — e não daqui a seis meses?"></textarea></div>
+</section>
+
+<section class="card">
+  <div class="step"><span class="num">03</span><h2>Anti-ICP — quem <em>não</em> atender</h2></div>
+  <p class="hint">Dizer não também é estratégia. Cliente errado consome margem, energia e reputação. Defina a fronteira antes de a proposta sair.</p>
+  <div class="grid">
+    <div><label for="antiQuem">Quem não atender</label><textarea id="antiQuem" placeholder="Um perfil por linha. Quem você recusa, mesmo pagando?"></textarea></div>
+    <div><label for="antiPorque">Por quê</label><textarea id="antiPorque" placeholder="Um motivo por linha, na mesma ordem: sem margem, sem fit, risco, desgaste…"></textarea></div>
+  </div>
+  <div style="margin-top:16px"><label for="antiSinais">Sinais de alerta na conversa</label><textarea id="antiSinais" placeholder="Um sinal por linha. Frases e comportamentos que denunciam o anti-ICP logo no primeiro contato."></textarea></div>
+</section>
+
+<section class="card">
+  <div class="step"><span class="num">04</span><h2>Personas</h2></div>
+  <p class="hint">De 3 a 5 personagens fictícios que dão rosto ao ICP. Persona boa tem nome, dor concreta e um lugar onde você consegue encontrá-la.</p>
+  <div id="personas"></div>
+  <div class="toolbar"><button class="btn small ghost" id="addPersona">+ Adicionar persona</button><span class="autosave" id="personaCount"></span></div>
+</section>
+
+<section class="card">
+  <div class="step"><span class="num">05</span><h2>Régua de <em>qualificação</em> de leads</h2></div>
+  <p class="hint">Pontue o lead de 0 a 20 em cada critério. A régua soma 100 e devolve o veredito: avançar, nutrir elevando a consciência ou descartar sem culpa.</p>
+  <div class="grid">
+    <div><label for="leadNome">Lead avaliado</label><input type="text" id="leadNome" placeholder="Nome da pessoa ou empresa"></div>
+    <div><label for="leadOrigem">Origem do lead</label><input type="text" id="leadOrigem" placeholder="Ex.: indicação, Instagram, prospecção…"></div>
+  </div>
+  <div id="criteria" style="margin-top:10px"></div>
+  <div class="scorebox">
+    <div><div class="score"><span id="scoreNum">0</span><small>/100</small></div><div class="meter"><i id="scoreBar" style="width:0%"></i></div></div>
+    <div><div class="verdict" id="verdict"></div><p class="next" id="nextStep"></p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="step"><span class="num">06</span><h2>Leitura do <em>público ideal</em></h2></div>
+  <p class="hint">Resumo automático do que você preencheu. É este documento que vai para o PDF e para o WhatsApp.</p>
+  <div class="summary" id="summary"></div>
+  <div class="actions">
+    <button class="btn" id="pdf">Baixar PDF / Imprimir</button>
+    <a class="btn whats" id="whats" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+  </div>
+</section>
+
+<footer>MUNDO EMPREENDEDOR · SERVIR · ENTREGAR · PERTENCER</footer>
+</div>
+<div id="printDoc"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const CONSCIENCIA=['Inconsciente — não sabe que tem o problema','Consciente do problema — sente a dor, não conhece soluções','Consciente da solução — sabe que existe solução, não conhece você','Consciente do produto — conhece a sua oferta, comparando','Mais consciente — pronto para comprar, falta a oferta certa'];
+const CRITERIA=[
+ {id:'dor',nome:'Dor clara',desc:'O lead nomeia o problema com as próprias palavras e sente o custo de não resolver.'},
+ {id:'bolso',nome:'Poder de compra',desc:'Tem orçamento e margem para pagar a oferta sem virar inadimplência ou desconto eterno.'},
+ {id:'urgencia',nome:'Urgência',desc:'Existe prazo, gatilho ou consequência que faz ele decidir agora, não “um dia”.'},
+ {id:'fit',nome:'Fit com a oferta',desc:'Está dentro do ICP e longe do anti-ICP: segmento, porte e momento batem.'},
+ {id:'decisor',nome:'Acesso ao decisor',desc:'Você fala com quem assina — ou tem caminho curto e nomeado até essa pessoa.'}
+];
+const FIELDS=['empresa','oferta','mecanismo','promessa','icpSegmento','icpPorte','icpMomento','icpDecisor','icpDores','icpDesejos','icpGatilhos','antiQuem','antiPorque','antiSinais','leadNome','leadOrigem'];
+const DRAFT_KEY='mundo-publico-ideal-rascunho',PROFILES_KEY='mundo-publico-ideal-perfis';
+let personas=[],scores={};
+CRITERIA.forEach(c=>scores[c.id]=0);
+const blankPersona=()=>({nome:'',idade:'',ocupacao:'',dor:'',desejo:'',consciencia:'',onde:''});
+
+function renderPersonas(){
+  $('personas').innerHTML=personas.map((p,i)=>`
+  <div class="persona">
+    <div class="persona-head"><b>Persona ${i+1}${p.nome?' — <em>'+esc(p.nome)+'</em>':''}</b>
+    ${personas.length>3?`<button class="remove" data-remove="${i}">Remover</button>`:''}</div>
+    <div class="grid3">
+      <div><label>Nome fictício</label><input type="text" data-p="${i}" data-k="nome" value="${esc(p.nome)}" placeholder="Ex.: Carlos, o dono da clínica"></div>
+      <div><label>Idade</label><input type="text" data-p="${i}" data-k="idade" value="${esc(p.idade)}" placeholder="Ex.: 42 anos"></div>
+      <div><label>Ocupação</label><input type="text" data-p="${i}" data-k="ocupacao" value="${esc(p.ocupacao)}" placeholder="Cargo / função"></div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div><label>Dor principal</label><textarea data-p="${i}" data-k="dor" placeholder="A dor que faz essa persona procurar ajuda">${esc(p.dor)}</textarea></div>
+      <div><label>Desejo principal</label><textarea data-p="${i}" data-k="desejo" placeholder="O resultado que ela quer viver">${esc(p.desejo)}</textarea></div>
+      <div><label>Nível de consciência</label><select data-p="${i}" data-k="consciencia">
+        <option value="">Selecione…</option>
+        ${CONSCIENCIA.map(c=>`<option ${p.consciencia===c?'selected':''}>${esc(c)}</option>`).join('')}
+      </select></div>
+      <div><label>Onde encontrar</label><input type="text" data-p="${i}" data-k="onde" value="${esc(p.onde)}" placeholder="Ex.: Instagram, associação, feira do setor…"></div>
+    </div>
+  </div>`).join('');
+  $('personaCount').textContent=personas.length+' de 5 personas (mínimo 3)';
+  $('addPersona').style.display=personas.length>=5?'none':'';
+  document.querySelectorAll('[data-p]').forEach(el=>{
+    el.addEventListener('input',()=>{personas[+el.dataset.p][el.dataset.k]=el.value;if(el.dataset.k==='nome')renderPersonaHeads();refresh();});
+  });
+  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{personas.splice(+b.dataset.remove,1);renderPersonas();refresh();});
+}
+function renderPersonaHeads(){
+  document.querySelectorAll('.persona-head b').forEach((b,i)=>{const p=personas[i];b.innerHTML='Persona '+(i+1)+(p&&p.nome?' — <em>'+esc(p.nome)+'</em>':'');});
+}
+function renderCriteria(){
+  $('criteria').innerHTML=CRITERIA.map(c=>`
+  <div class="crit">
+    <div class="crit-top"><div><b>${c.nome}</b><span>${c.desc}</span></div><div class="pts"><span id="pts-${c.id}">${scores[c.id]}</span><small>/20</small></div></div>
+    <input type="range" min="0" max="20" step="1" value="${scores[c.id]}" data-crit="${c.id}" aria-label="${c.nome}">
+    <div class="scale"><span>0 · não tem</span><span>10 · parcial</span><span>20 · total</span></div>
+  </div>`).join('');
+  document.querySelectorAll('[data-crit]').forEach(r=>r.addEventListener('input',()=>{scores[r.dataset.crit]=+r.value;$('pts-'+r.dataset.crit).textContent=r.value;refresh();}));
+}
+function totalScore(){return CRITERIA.reduce((s,c)=>s+(+scores[c.id]||0),0);}
+function verdictOf(t){
+  if(t>=70)return{classe:'ok',titulo:'Qualificado — avance para a proposta',passo:'Lead dentro do ICP com dor, bolso e urgência. Próximo passo: reunião de diagnóstico e proposta apresentada, sem enrolar. Quem demora, perde para o concorrente.'};
+  if(t>=40)return{classe:'mid',titulo:'Qualificável — eleve a consciência antes de vender',passo:'Existe potencial, mas falta consciência, urgência ou acesso. Próximo passo: conteúdo e conversa que nomeiem a dor e o custo de esperar; reavalie a régua depois de aquecer. Não force proposta agora.'};
+  return{classe:'bad',titulo:'Desqualificado — não invista tempo comercial',passo:'Fora do ICP ou sem dor, bolso e urgência. Próximo passo: agradeça, mantenha em audiência (conteúdo) e libere a agenda para quem pode comprar. Insistir aqui é o que trava a operação.'};
+}
+function weakest(){
+  return CRITERIA.map(c=>({nome:c.nome,v:+scores[c.id]||0})).sort((a,b)=>a.v-b.v).slice(0,2);
+}
+function collect(){
+  const d={personas:JSON.parse(JSON.stringify(personas)),scores:{...scores}};
+  FIELDS.forEach(f=>d[f]=$(f).value);
+  return d;
+}
+function apply(d){
+  FIELDS.forEach(f=>$(f).value=(d&&d[f])||'');
+  personas=(d&&Array.isArray(d.personas)&&d.personas.length)?d.personas.map(p=>({...blankPersona(),...p})):[blankPersona(),blankPersona(),blankPersona()];
+  while(personas.length<3)personas.push(blankPersona());
+  personas=personas.slice(0,5);
+  CRITERIA.forEach(c=>scores[c.id]=(d&&d.scores&&+d.scores[c.id])||0);
+  renderPersonas();renderCriteria();refresh(false);
+}
+let saveTimer=null;
+function autosave(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    try{localStorage.setItem(DRAFT_KEY,JSON.stringify(collect()));
+      $('autosaveMsg').textContent='Salvo automaticamente às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' neste aparelho.';
+    }catch(e){$('autosaveMsg').textContent='Não foi possível salvar neste aparelho.';}
+  },350);
+}
+function listHTML(s){const l=lines(s);return l.length?'<ul>'+l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>—</p>';}
+function summaryHTML(d){
+  const t=totalScore(),v=verdictOf(t),w=weakest();
+  const filledPersonas=d.personas.filter(p=>p.nome||p.dor||p.ocupacao);
+  return `
+  <h3>${esc(d.empresa||'Empresa ainda não nomeada')}${d.oferta?' — '+esc(d.oferta):''}</h3>
+  ${d.mecanismo?'<p><b>Mecanismo único:</b> '+esc(d.mecanismo)+'</p>':''}
+  ${d.promessa?'<p><b>Transformação:</b> '+esc(d.promessa)+'</p>':''}
+  <h3>ICP</h3>
+  <p>${[d.icpSegmento&&'<b>Segmento:</b> '+esc(d.icpSegmento),d.icpPorte&&'<b>Porte:</b> '+esc(d.icpPorte),d.icpMomento&&'<b>Momento:</b> '+esc(d.icpMomento),d.icpDecisor&&'<b>Decisor:</b> '+esc(d.icpDecisor)].filter(Boolean).join(' · ')||'—'}</p>
+  <p><b>Dores:</b></p>${listHTML(d.icpDores)}
+  <p><b>Desejos:</b></p>${listHTML(d.icpDesejos)}
+  <p><b>Gatilhos de compra:</b></p>${listHTML(d.icpGatilhos)}
+  <h3>Anti-ICP</h3>
+  <p><b>Não atender:</b></p>${listHTML(d.antiQuem)}
+  <p><b>Por quê:</b></p>${listHTML(d.antiPorque)}
+  <p><b>Sinais de alerta:</b></p>${listHTML(d.antiSinais)}
+  <h3>Personas (${filledPersonas.length})</h3>
+  ${filledPersonas.length?filledPersonas.map(p=>`<p><b>${esc(p.nome||'Sem nome')}</b>${p.idade?', '+esc(p.idade):''}${p.ocupacao?' · '+esc(p.ocupacao):''}<br>
+    ${p.dor?'Dor: '+esc(p.dor)+'<br>':''}${p.desejo?'Desejo: '+esc(p.desejo)+'<br>':''}
+    ${p.consciencia?'Consciência: '+esc(p.consciencia)+'<br>':''}${p.onde?'Onde encontrar: '+esc(p.onde):''}</p>`).join(''):'<p>—</p>'}
+  <h3>Régua de qualificação${d.leadNome?' — '+esc(d.leadNome):''}</h3>
+  <p><b>${t}/100</b> · ${esc(v.titulo)}<br>
+  ${CRITERIA.map(c=>esc(c.nome)+': '+(+scores[c.id]||0)+'/20').join(' · ')}<br>
+  Pontos mais fracos: ${w.map(x=>esc(x.nome)+' ('+x.v+'/20)').join(' e ')}. ${esc(v.passo)}</p>`;
+}
+function refresh(save=true){
+  const t=totalScore(),v=verdictOf(t);
+  $('scoreNum').textContent=t;
+  $('scoreBar').style.width=t+'%';
+  const vd=$('verdict');vd.textContent=v.titulo;vd.className='verdict '+v.classe;
+  $('nextStep').textContent=v.passo+' Pontos mais fracos agora: '+weakest().map(x=>x.nome.toLowerCase()+' ('+x.v+'/20)').join(' e ')+'.';
+  const d=collect();
+  $('summary').innerHTML=summaryHTML(d);
+  const filled=d.personas.filter(p=>p.nome);
+  const msg=[
+    '*Público Ideal — Mundo Empreendedor*',
+    d.empresa?'Empresa: '+d.empresa:'',
+    d.oferta?'Oferta: '+d.oferta:'',
+    d.mecanismo?'Mecanismo único: '+d.mecanismo:'',
+    '',
+    '*ICP*',
+    [d.icpSegmento,d.icpPorte,d.icpMomento].filter(Boolean).join(' · '),
+    lines(d.icpDores).length?'Dores: '+lines(d.icpDores).join('; '):'',
+    lines(d.icpGatilhos).length?'Gatilhos: '+lines(d.icpGatilhos).join('; '):'',
+    lines(d.antiQuem).length?'*Anti-ICP (não atender):* '+lines(d.antiQuem).join('; '):'',
+    filled.length?'*Personas:* '+filled.map(p=>p.nome+(p.ocupacao?' ('+p.ocupacao+')':'')).join(', '):'',
+    '',
+    '*Régua de qualificação'+(d.leadNome?' — '+d.leadNome:'')+': '+t+'/100*',
+    v.titulo
+  ].filter(x=>x!=='').join('\n');
+  $('whats').href='https://wa.me/?text='+encodeURIComponent(msg);
+  if(save)autosave();
+}
+function profiles(){try{return JSON.parse(localStorage.getItem(PROFILES_KEY))||[]}catch(e){return[]}}
+function renderProfiles(){
+  const list=profiles();
+  $('savedList').innerHTML=list.length?list.map((p,i)=>`<span class="chip" data-load="${i}">${esc(p.nome)}<button class="del" data-del="${i}" title="Excluir perfil">×</button></span>`).join('')
+    :'<span class="autosave">Nenhum perfil salvo ainda. Preencha e toque em “Salvar perfil”.</span>';
+  document.querySelectorAll('[data-load]').forEach(ch=>ch.onclick=e=>{if(e.target.dataset.del!==undefined&&e.target.classList.contains('del'))return;apply(profiles()[+ch.dataset.load].dados);autosave();window.scrollTo({top:0,behavior:'smooth'});});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();const l=profiles();l.splice(+b.dataset.del,1);localStorage.setItem(PROFILES_KEY,JSON.stringify(l));renderProfiles();});
+}
+$('saveProfile').onclick=()=>{
+  const d=collect();
+  const nome=(d.empresa||'').trim()||'Perfil sem empresa — '+new Date().toLocaleDateString('pt-BR');
+  const l=profiles();const idx=l.findIndex(p=>p.nome.toLowerCase()===nome.toLowerCase());
+  if(idx>=0)l[idx]={nome,dados:d};else l.push({nome,dados:d});
+  try{localStorage.setItem(PROFILES_KEY,JSON.stringify(l));}catch(e){}
+  renderProfiles();
+  $('autosaveMsg').textContent='Perfil “'+nome+'” salvo neste aparelho.';
+};
+$('newProfile').onclick=()=>{apply(null);try{localStorage.removeItem(DRAFT_KEY)}catch(e){} $('autosaveMsg').textContent='Novo perfil em branco. O anterior continua na lista de salvos, se você salvou.';window.scrollTo({top:0,behavior:'smooth'});};
+$('addPersona').onclick=()=>{if(personas.length<5){personas.push(blankPersona());renderPersonas();refresh();}};
+FIELDS.forEach(f=>$(f).addEventListener('input',()=>refresh()));
+$('pdf').onclick=()=>{
+  const d=collect(),t=totalScore(),v=verdictOf(t);
+  const filled=d.personas.filter(p=>p.nome||p.dor||p.ocupacao);
+  $('printDoc').innerHTML=`
+  <div class="phead"><div class="pbrand">Mundo Empreendedor<small>Negócios conectados. Crescimento com direção.</small></div>
+  <div class="pmeta">Público Ideal<br>${esc(d.empresa||'')}<br>${new Date().toLocaleDateString('pt-BR')}</div></div>
+  <h1>Quem é o cliente <em>certo</em>?</h1>
+  <div class="pbox">
+    ${d.oferta?'<p><b>Oferta:</b> '+esc(d.oferta)+'</p>':''}
+    ${d.mecanismo?'<p><b>Mecanismo único:</b> '+esc(d.mecanismo)+'</p>':''}
+    ${d.promessa?'<p><b>Transformação prometida:</b> '+esc(d.promessa)+'</p>':''}
+  </div>
+  <h2>ICP — perfil de cliente ideal</h2>
+  <div class="pgrid">
+    <div class="pbox"><p><b>Segmento:</b> ${esc(d.icpSegmento||'—')}<br><b>Porte:</b> ${esc(d.icpPorte||'—')}<br><b>Momento:</b> ${esc(d.icpMomento||'—')}<br><b>Decisor:</b> ${esc(d.icpDecisor||'—')}</p></div>
+    <div class="pbox"><p><b>Gatilhos de compra</b></p>${listHTML(d.icpGatilhos)}</div>
+    <div class="pbox"><p><b>Dores principais</b></p>${listHTML(d.icpDores)}</div>
+    <div class="pbox"><p><b>Desejos principais</b></p>${listHTML(d.icpDesejos)}</div>
+  </div>
+  <h2>Anti-ICP — quem não atender</h2>
+  <div class="pgrid">
+    <div class="pbox"><p><b>Não atender</b></p>${listHTML(d.antiQuem)}</div>
+    <div class="pbox"><p><b>Por quê</b></p>${listHTML(d.antiPorque)}</div>
+  </div>
+  <div class="pbox"><p><b>Sinais de alerta</b></p>${listHTML(d.antiSinais)}</div>
+  <h2>Personas</h2>
+  <div class="pgrid">${filled.length?filled.map(p=>`<div class="pbox"><p><b>${esc(p.nome||'Sem nome')}</b>${p.idade?', '+esc(p.idade):''}${p.ocupacao?' · '+esc(p.ocupacao):''}</p>
+    ${p.dor?'<p><b>Dor:</b> '+esc(p.dor)+'</p>':''}${p.desejo?'<p><b>Desejo:</b> '+esc(p.desejo)+'</p>':''}
+    ${p.consciencia?'<p><b>Consciência:</b> '+esc(p.consciencia)+'</p>':''}${p.onde?'<p><b>Onde encontrar:</b> '+esc(p.onde)+'</p>':''}</div>`).join(''):'<div class="pbox"><p>—</p></div>'}</div>
+  <h2>Régua de qualificação${d.leadNome?' — '+esc(d.leadNome):''}</h2>
+  <div class="pbox"><div class="pscore">${t}<span style="font-size:20px;color:#3A465C">/100</span></div>
+  <p><b>${esc(v.titulo)}</b></p><p>${esc(v.passo)}</p>
+  <p>${CRITERIA.map(c=>esc(c.nome)+': '+(+scores[c.id]||0)+'/20').join(' · ')}</p></div>
+  <div class="pfoot"><span>Mundo Empreendedor · @mundoempreendedor.hub</span><span>SERVIR · ENTREGAR · PERTENCER</span></div>`;
+  window.print();
+};
+(function init(){
+  let draft=null;
+  try{draft=JSON.parse(localStorage.getItem(DRAFT_KEY))}catch(e){}
+  apply(draft);
+  renderProfiles();
+  if(draft)$('autosaveMsg').textContent='Rascunho anterior restaurado automaticamente neste aparelho.';
+})();
+</script>
+</body>
+</html>
